@@ -47,7 +47,8 @@ colorectal cohorts are riddled with.
 
 | | |
 |---|---|
-| **Programme** | MSc Biotechnology, final-year portfolio project |
+| **Project type** | Independent project, carried out individually |
+| **Programme** | MSc Biotechnology |
 | **Institute** | SRM Institute of Science and Technology, Kattankulathur, Chennai |
 | **Field** | Computational oncology · precision medicine · bioinformatics |
 | **Data source** | cBioPortal for Cancer Genomics (public, de-identified) |
