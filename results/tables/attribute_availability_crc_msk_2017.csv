@@ -1,0 +1,11 @@
+study_id,role,attribute_id,status
+crc_msk_2017,os_months,OS_MONTHS,resolved
+crc_msk_2017,os_status,OS_STATUS,resolved
+crc_msk_2017,age,AGE_AT_DIAGNOSIS,resolved
+crc_msk_2017,sex,SEX,resolved
+crc_msk_2017,stage,STAGE_AT_DIAGNOSIS,resolved
+crc_msk_2017,site,PRIMARY_SITE,resolved
+crc_msk_2017,msi,MSI_STATUS,resolved
+crc_msk_2017,sample_type,SAMPLE_TYPE,resolved
+crc_msk_2017,pfs_months,,unavailable
+crc_msk_2017,pfs_status,,unavailable

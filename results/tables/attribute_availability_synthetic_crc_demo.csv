@@ -1,0 +1,11 @@
+study_id,role,attribute_id,status
+synthetic_crc_demo,os_months,OS_MONTHS,resolved
+synthetic_crc_demo,os_status,OS_STATUS,resolved
+synthetic_crc_demo,age,AGE,resolved
+synthetic_crc_demo,sex,SEX,resolved
+synthetic_crc_demo,stage,AJCC_PATHOLOGIC_TUMOR_STAGE,resolved
+synthetic_crc_demo,site,PRIMARY_SITE,resolved
+synthetic_crc_demo,msi,MSI_STATUS,resolved
+synthetic_crc_demo,pfs_months,,unavailable
+synthetic_crc_demo,pfs_status,,unavailable
+synthetic_crc_demo,sample_type,,unavailable

@@ -1,0 +1,4 @@
+gene,n_profiled,n_altered,frequency_pct,ci_lower_pct,ci_upper_pct,ci_method,study_id,study_label,assay
+KRAS,534,218,40.82,36.62,45.13,Clopper-Pearson exact,coadread_tcga_pan_can_atlas_2018,TCGA PanCancer Atlas (COADREAD),WES
+KRAS,1134,495,43.65,40.74,46.59,Clopper-Pearson exact,crc_msk_2017,MSK-IMPACT CRC,targeted panel
+KRAS,619,173,27.95,24.44,31.66,Clopper-Pearson exact,coadread_dfci_2016,DFCI (Giannakis et al.),WES

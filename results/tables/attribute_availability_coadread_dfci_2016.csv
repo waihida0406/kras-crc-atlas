@@ -1,0 +1,11 @@
+study_id,role,attribute_id,status
+coadread_dfci_2016,age,AGE,resolved
+coadread_dfci_2016,sex,SEX,resolved
+coadread_dfci_2016,site,TUMOR_SITE,resolved
+coadread_dfci_2016,msi,MSI_STATUS,resolved
+coadread_dfci_2016,os_months,,unavailable
+coadread_dfci_2016,os_status,,unavailable
+coadread_dfci_2016,pfs_months,,unavailable
+coadread_dfci_2016,pfs_status,,unavailable
+coadread_dfci_2016,stage,,unavailable
+coadread_dfci_2016,sample_type,,unavailable

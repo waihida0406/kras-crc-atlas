@@ -1,0 +1,10 @@
+# Pinned to major versions; tested on Python 3.10-3.13.
+requests>=2.31
+pandas>=2.0
+numpy>=1.24
+scipy>=1.11
+statsmodels>=0.14
+lifelines>=0.27
+matplotlib>=3.7
+PyYAML>=6.0
+tqdm>=4.65

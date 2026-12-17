@@ -1,0 +1,13 @@
+variant,codon,n_samples,is_hotspot,pct_of_mutant,pct_of_profiled,targetable
+G12D,12,58,True,37.41935483870968,14.5,"KRAS G12D inhibitors - investigational, late-phase trials"
+G12V,12,33,True,21.29032258064516,8.25,
+G13D,13,21,True,13.548387096774194,5.25,
+G12C,12,14,True,9.03225806451613,3.5,"KRAS G12C inhibitors (sotorasib, adagrasib) - approved in CRC with cetuximab"
+A146T,146,7,True,4.516129032258065,1.75,
+G12A,12,6,True,3.870967741935484,1.5,
+G12S,12,5,True,3.225806451612903,1.25,
+Q61H,61,3,True,1.935483870967742,0.75,
+G13C,13,2,True,1.2903225806451613,0.5,
+G12R,12,2,True,1.2903225806451613,0.5,
+K117N,117,2,True,1.2903225806451613,0.5,
+Q61L,61,2,True,1.2903225806451613,0.5,

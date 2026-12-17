@@ -1,0 +1,71 @@
+# ---------------------------------------------------------------------------
+# Cohort configuration for the KRAS-CRC-Atlas pipeline.
+#
+# Study IDs are cBioPortal identifiers. They are NOT hard assumptions:
+# `krascrc validate` queries /api/studies and tells you whether each ID still
+# exists, whether it carries a mutation profile, and which of the clinical
+# attributes below are actually present. Edit this file, re-run validate.
+# ---------------------------------------------------------------------------
+
+api:
+  base_url: "https://www.cbioportal.org/api"
+  timeout_seconds: 120
+  max_retries: 4
+  cache_dir: "data/raw"
+
+genes:
+  primary: "KRAS"
+  # Co-mutation partners. RAS/RAF/PI3K pathway + CRC drivers.
+  partners: ["NRAS", "BRAF", "PIK3CA", "TP53", "APC", "SMAD4", "FBXW7", "ERBB2"]
+
+cohorts:
+  - study_id: "coadread_tcga_pan_can_atlas_2018"
+    label: "TCGA PanCancer Atlas (COADREAD)"
+    assay: "WES"
+    primary: true
+  - study_id: "crc_msk_2017"
+    label: "MSK-IMPACT CRC"
+    assay: "targeted panel"
+    primary: true
+  - study_id: "coadread_dfci_2016"
+    label: "DFCI (Giannakis et al.)"
+    assay: "WES"
+    primary: true
+
+# Candidate attribute IDs, tried in order. The resolver records which one was
+# found per cohort and reports the rest as unavailable rather than guessing.
+clinical_attributes:
+  os_months:  ["OS_MONTHS", "OVERALL_SURVIVAL_MONTHS"]
+  os_status:  ["OS_STATUS", "VITAL_STATUS"]
+  pfs_months: ["PFS_MONTHS", "DFS_MONTHS"]
+  pfs_status: ["PFS_STATUS", "DFS_STATUS"]
+  age:        ["AGE", "AGE_AT_DIAGNOSIS", "AGE_AT_SEQ_REPORTED_YEARS", "CURRENT_AGE_DEID"]
+  sex:        ["SEX", "GENDER"]
+  stage:      ["AJCC_PATHOLOGIC_TUMOR_STAGE", "STAGE_AT_DIAGNOSIS", "TUMOR_STAGE_2009"]
+  site:       ["PRIMARY_SITE", "TUMOR_SITE", "SITE_OF_TUMOR", "PRIMARY_TUMOR_SITE"]
+  msi:        ["MSI_SCORE_MANTIS", "MSI_STATUS", "MSI_TYPE", "SUBTYPE"]
+  sample_type: ["SAMPLE_TYPE", "TUMOR_TISSUE_SITE", "METASTATIC_SITE"]
+
+analysis:
+  # Mutations only (no CNA / fusions) unless you change this. The denominator
+  # is the study's mutation-profiled sample list, never the full cohort size.
+  alteration_definition: "somatic_sequence_mutations"
+  exclude_variant_types: []          # e.g. ["Silent"] handled explicitly in code
+  hotspot_codons: [12, 13, 59, 61, 117, 146]
+  # Codon-12/13 variants with an approved or late-phase targeted option.
+  targetable_variants: ["G12C", "G12D"]
+  survival:
+    endpoint: "os"                   # os | pfs
+    time_unit: "months"
+    max_followup_months: 120         # administrative censoring for comparability
+    covariates: ["age", "sex", "stage_group", "msi_group", "sidedness", "braf_group"]
+    min_group_size: 20
+  multiple_testing: "fdr_bh"
+  alpha: 0.05
+  random_seed: 20261216
+
+output:
+  figures_dir: "results/figures"
+  tables_dir: "results/tables"
+  dpi: 300
+  format: ["png", "pdf"]

@@ -1,0 +1,4 @@
+study_id,present,mutation_profile,sample_list,n_profiled,resolved,unavailable
+coadread_tcga_pan_can_atlas_2018,True,coadread_tcga_pan_can_atlas_2018_mutations,coadread_tcga_pan_can_atlas_2018_sequenced,534,os_months=OS_MONTHS;os_status=OS_STATUS;pfs_months=PFS_MONTHS;pfs_status=PFS_STATUS;age=AGE;sex=SEX;stage=AJCC_PATHOLOGIC_TUMOR_STAGE;msi=MSI_SCORE_MANTIS;sample_type=SAMPLE_TYPE,site
+crc_msk_2017,True,crc_msk_2017_mutations,crc_msk_2017_sequenced,1134,os_months=OS_MONTHS;os_status=OS_STATUS;age=AGE_AT_DIAGNOSIS;sex=SEX;stage=STAGE_AT_DIAGNOSIS;site=PRIMARY_SITE;msi=MSI_STATUS;sample_type=SAMPLE_TYPE,pfs_months;pfs_status
+coadread_dfci_2016,True,coadread_dfci_2016_mutations,coadread_dfci_2016_sequenced,619,age=AGE;sex=SEX;site=TUMOR_SITE;msi=MSI_STATUS,os_months;os_status;pfs_months;pfs_status;stage;sample_type

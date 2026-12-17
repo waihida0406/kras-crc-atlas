@@ -1,0 +1,177 @@
+{
+  "pipeline": "KRAS-CRC-Atlas",
+  "started_utc": "2026-12-17T08:31:59Z",
+  "finished_utc": "2026-12-17T08:32:13Z",
+  "git_commit": "561d704",
+  "python": "3.11.1",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "config_path": "C:\\Users\\yashm\\Downloads\\kras-crc-atlas-v3\\kras-crc-atlas\\config\\cohorts.yaml",
+  "config": {
+    "api": {
+      "base_url": "https://www.cbioportal.org/api",
+      "timeout_seconds": 120,
+      "max_retries": 4,
+      "cache_dir": "data/raw"
+    },
+    "genes": {
+      "primary": "KRAS",
+      "partners": [
+        "NRAS",
+        "BRAF",
+        "PIK3CA",
+        "TP53",
+        "APC",
+        "SMAD4",
+        "FBXW7",
+        "ERBB2"
+      ]
+    },
+    "cohorts": [
+      {
+        "study_id": "coadread_tcga_pan_can_atlas_2018",
+        "label": "TCGA PanCancer Atlas (COADREAD)",
+        "assay": "WES",
+        "primary": true
+      },
+      {
+        "study_id": "crc_msk_2017",
+        "label": "MSK-IMPACT CRC",
+        "assay": "targeted panel",
+        "primary": true
+      },
+      {
+        "study_id": "coadread_dfci_2016",
+        "label": "DFCI (Giannakis et al.)",
+        "assay": "WES",
+        "primary": true
+      }
+    ],
+    "clinical_attributes": {
+      "os_months": [
+        "OS_MONTHS",
+        "OVERALL_SURVIVAL_MONTHS"
+      ],
+      "os_status": [
+        "OS_STATUS",
+        "VITAL_STATUS"
+      ],
+      "pfs_months": [
+        "PFS_MONTHS",
+        "DFS_MONTHS"
+      ],
+      "pfs_status": [
+        "PFS_STATUS",
+        "DFS_STATUS"
+      ],
+      "age": [
+        "AGE",
+        "AGE_AT_DIAGNOSIS",
+        "AGE_AT_SEQ_REPORTED_YEARS",
+        "CURRENT_AGE_DEID"
+      ],
+      "sex": [
+        "SEX",
+        "GENDER"
+      ],
+      "stage": [
+        "AJCC_PATHOLOGIC_TUMOR_STAGE",
+        "STAGE_AT_DIAGNOSIS",
+        "TUMOR_STAGE_2009"
+      ],
+      "site": [
+        "PRIMARY_SITE",
+        "TUMOR_SITE",
+        "SITE_OF_TUMOR",
+        "PRIMARY_TUMOR_SITE"
+      ],
+      "msi": [
+        "MSI_SCORE_MANTIS",
+        "MSI_STATUS",
+        "MSI_TYPE",
+        "SUBTYPE"
+      ],
+      "sample_type": [
+        "SAMPLE_TYPE",
+        "TUMOR_TISSUE_SITE",
+        "METASTATIC_SITE"
+      ]
+    },
+    "analysis": {
+      "alteration_definition": "somatic_sequence_mutations",
+      "exclude_variant_types": [],
+      "hotspot_codons": [
+        12,
+        13,
+        59,
+        61,
+        117,
+        146
+      ],
+      "targetable_variants": [
+        "G12C",
+        "G12D"
+      ],
+      "survival": {
+        "endpoint": "os",
+        "time_unit": "months",
+        "max_followup_months": 120,
+        "covariates": [
+          "age",
+          "sex",
+          "stage_group",
+          "msi_group",
+          "sidedness",
+          "braf_group"
+        ],
+        "min_group_size": 20
+      },
+      "multiple_testing": "fdr_bh",
+      "alpha": 0.05,
+      "random_seed": 20261216
+    },
+    "output": {
+      "figures_dir": "results/figures",
+      "tables_dir": "results/tables",
+      "dpi": 300,
+      "format": [
+        "png",
+        "pdf"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "step": "cohort_analysed",
+      "timestamp_utc": "2026-12-17T08:32:00Z",
+      "study_id": "coadread_tcga_pan_can_atlas_2018",
+      "n_profiled": 534,
+      "n_altered": 218,
+      "notes": [
+        "Clinical fields unavailable in coadread_tcga_pan_can_atlas_2018: site",
+        "Multivariable model is complete-case: 17 of 530 samples dropped for missing covariates."
+      ]
+    },
+    {
+      "step": "cohort_analysed",
+      "timestamp_utc": "2026-12-17T08:32:07Z",
+      "study_id": "crc_msk_2017",
+      "n_profiled": 1134,
+      "n_altered": 495,
+      "notes": [
+        "Clinical fields unavailable in crc_msk_2017: pfs_months, pfs_status",
+        "Multivariable model is complete-case: 324 of 1013 samples dropped for missing covariates."
+      ]
+    },
+    {
+      "step": "cohort_analysed",
+      "timestamp_utc": "2026-12-17T08:32:11Z",
+      "study_id": "coadread_dfci_2016",
+      "n_profiled": 619,
+      "n_altered": 173,
+      "notes": [
+        "Clinical fields unavailable in coadread_dfci_2016: os_months, os_status, pfs_months, pfs_status, sample_type, stage",
+        "Survival analysis skipped: 0 samples with usable overall-survival data and 0 events. Reported as a limitation rather than analysed."
+      ]
+    }
+  ]
+}

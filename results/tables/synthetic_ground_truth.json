@@ -1,0 +1,67 @@
+{
+  "warning": "SYNTHETIC DATA - simulated cohort from krascrc.fixtures. Not a research finding.",
+  "true_kras_frequency_pct": 38.75,
+  "estimated_kras_frequency_pct": 38.75,
+  "covariates_with_no_true_effect": [
+    "sex",
+    "sidedness"
+  ],
+  "hazard_ratios": [
+    {
+      "covariate": "kras_group=KRAS mutant (vs KRAS wild-type)",
+      "true_hr": 1.18,
+      "estimated_hr": 1.111,
+      "ci_lower": 0.828,
+      "ci_upper": 1.49,
+      "ci_covers_truth": true
+    },
+    {
+      "covariate": "braf_group=BRAF mutant (vs BRAF wild-type)",
+      "true_hr": 1.85,
+      "estimated_hr": 1.135,
+      "ci_lower": 0.493,
+      "ci_upper": 2.614,
+      "ci_covers_truth": true
+    },
+    {
+      "covariate": "msi_group=MSI-H (vs MSS)",
+      "true_hr": 0.72,
+      "estimated_hr": 0.579,
+      "ci_lower": 0.371,
+      "ci_upper": 0.902,
+      "ci_covers_truth": true
+    },
+    {
+      "covariate": "stage_group=II (vs I)",
+      "true_hr": 1.714,
+      "estimated_hr": 1.465,
+      "ci_lower": 0.777,
+      "ci_upper": 2.762,
+      "ci_covers_truth": true
+    },
+    {
+      "covariate": "stage_group=III (vs I)",
+      "true_hr": 2.857,
+      "estimated_hr": 3.054,
+      "ci_lower": 1.695,
+      "ci_upper": 5.503,
+      "ci_covers_truth": true
+    },
+    {
+      "covariate": "stage_group=IV (vs I)",
+      "true_hr": 6.857,
+      "estimated_hr": 6.006,
+      "ci_lower": 3.27,
+      "ci_upper": 11.032,
+      "ci_covers_truth": true
+    },
+    {
+      "covariate": "age",
+      "true_hr": 1.0161,
+      "estimated_hr": 1.014,
+      "ci_lower": 1.002,
+      "ci_upper": 1.026,
+      "ci_covers_truth": true
+    }
+  ]
+}
